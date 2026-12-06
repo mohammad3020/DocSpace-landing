@@ -1,0 +1,30 @@
+---
+import type { Messages } from '../i18n';
+
+interface Props {
+  messages: Messages;
+}
+
+const { messages } = Astro.props;
+const section = messages.features;
+---
+
+<section class="section-pad section-y" id="features">
+  <div class="mx-auto max-w-content">
+    <p class="eyebrow">{section.eyebrow}</p>
+    <h2 class="display mt-3 max-w-3xl text-3xl sm:text-4xl">{section.title}</h2>
+
+    <div class="mt-12 grid gap-5 sm:grid-cols-2">
+      {
+        section.items.map((item) => (
+          <article class="rounded-panel border border-line bg-panel p-6 transition hover:border-accent/25 hover:shadow-soft">
+            <h3 class="font-display text-lg font-semibold text-ink">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-[0.95rem]">
+              {item.body}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

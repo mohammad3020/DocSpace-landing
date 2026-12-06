@@ -1,0 +1,26 @@
+# Build
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+*.local
+*.tsbuildinfo
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo

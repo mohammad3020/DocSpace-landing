@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Hero from '../../components/Hero.astro';
+import ProductStage from '../../components/ProductStage.astro';
+import ValueProps from '../../components/ValueProps.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import FeatureShowcase from '../../components/FeatureShowcase.astro';
+import Downloads from '../../components/Downloads.astro';
+import Faq from '../../components/Faq.astro';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import { activeLocales, isLocale, type Locale } from '../../i18n/config';
+import { getMessages } from '../../i18n';
+
+export function getStaticPaths() {
+  return activeLocales.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+if (!lang || !isLocale(lang) || !activeLocales.includes(lang)) {
+  return Astro.redirect('/en/');
+}
+
+const locale = lang as Locale;
+const messages = getMessages(locale);
+---
+
+<BaseLayout locale={locale} messages={messages}>
+  <Nav locale={locale} messages={messages} />
+  <main>
+    <Hero messages={messages} locale={locale} />
+    <ProductStage messages={messages} />
+    <ValueProps messages={messages} />
+    <HowItWorks messages={messages} />
+    <FeatureShowcase messages={messages} />
+    <Downloads messages={messages} />
+    <Faq messages={messages} />
+    <Contact messages={messages} />
+  </main>
+  <Footer locale={locale} messages={messages} />
+</BaseLayout>
+
+<script define:vars={{ locale }}>
+  try {
+    localStorage.setItem('docspace-lang', locale);
+  } catch (_) {}
+</script>

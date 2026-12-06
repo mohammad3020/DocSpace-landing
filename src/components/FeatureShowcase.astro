@@ -1,0 +1,1035 @@
+---
+import type { Messages } from '../i18n';
+
+interface Props {
+  messages: Messages;
+}
+
+const { messages } = Astro.props;
+const section = messages.features;
+const v = messages.vignettes;
+const stage = messages.productStage;
+
+const kinds = ['workspace', 'formats', 'providers', 'graph'] as const;
+---
+
+<section class="section-pad section-y" id="features">
+  <div class="mx-auto max-w-content">
+    <p class="eyebrow">{section.eyebrow}</p>
+    <h2 class="display mt-3 max-w-3xl text-3xl sm:text-4xl">{section.title}</h2>
+
+    <div class="mt-16 space-y-20 lg:space-y-28">
+      {
+        section.items.map((item, index) => {
+          const reverse = index % 2 === 1;
+          const kind = kinds[index] ?? 'workspace';
+          return (
+            <article
+              class:list={[
+                'feature-row grid items-center gap-10 lg:grid-cols-2 lg:gap-14',
+                reverse && 'is-reverse',
+              ]}
+            >
+              <div class="feature-copy">
+                <span class="feature-index">{String(index + 1).padStart(2, '0')}</span>
+                <h3 class="font-display mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                  {item.title}
+                </h3>
+                <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+                  {item.body}
+                </p>
+              </div>
+
+              <div class="feature-art" data-art={kind} aria-hidden="true">
+                <div class="art-stage">
+                  <div class="art-glow"></div>
+                  <div class="art-grid"></div>
+
+                  {kind === 'workspace' && (
+                    <div class="shot shot-workspace">
+                      <div class="shot-window">
+                        <div class="shot-titlebar">
+                          <div class="lights"><i></i><i></i><i></i></div>
+                          <div class="title-center">
+                            <b>DocSpace</b>
+                            <span class="sep"></span>
+                            <em>{stage.projectName}</em>
+                            <span class="pill">{stage.localBadge}</span>
+                          </div>
+                        </div>
+                        <div class="ws-body">
+                          <aside class="ws-rail">
+                            <span class="rail-btn on"></span>
+                            <span class="rail-btn"></span>
+                            <span class="rail-btn"></span>
+                            <span class="rail-btn bottom"></span>
+                          </aside>
+                          <aside class="ws-explorer">
+                            <div class="panel-label">{stage.explorer}</div>
+                            <div class="search">{stage.searchPlaceholder}</div>
+                            <div class="file on">
+                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 3.5h7.2L18.5 8v12.5H7V3.5Z" stroke="currentColor" stroke-width="1.6"/></svg>
+                              {stage.fileTree[0]}
+                            </div>
+                            <div class="file">
+                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M7 3.5h7.2L18.5 8v12.5H7V3.5Z" stroke="currentColor" stroke-width="1.6"/></svg>
+                              {stage.fileTree[1]}
+                            </div>
+                            <div class="file dim">
+                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M3.5 8.5V7a2 2 0 0 1 2-2h4.2l1.6 1.6H18.5a2 2 0 0 1 2 2v8.4H3.5V8.5Z" stroke="currentColor" stroke-width="1.6"/></svg>
+                              {stage.fileTree[2]}
+                            </div>
+                          </aside>
+                          <div class="ws-editor">
+                            <div class="tabs">
+                              <span class="tab on">{stage.tabName}</span>
+                              <span class="tab">{stage.fileTree[1]}</span>
+                            </div>
+                            <div class="doc">
+                              <div class="doc-kicker">{stage.editor}</div>
+                              <h4>{stage.editorTitle}</h4>
+                              <p>{stage.editorBody}</p>
+                              <div class="diff">
+                                <div class="diff-top">
+                                  <span>{stage.diffLabel}</span>
+                                  <div class="actions">
+                                    <em>{stage.reject}</em>
+                                    <b>{stage.accept}</b>
+                                  </div>
+                                </div>
+                                <code>{stage.diffLine1}</code>
+                                <code>{stage.diffLine2}</code>
+                              </div>
+                            </div>
+                          </div>
+                          <aside class="ws-ai">
+                            <div class="panel-label">{stage.assistant}</div>
+                            <div class="bubble user">{stage.chatPrompt}</div>
+                            <div class="bubble bot">{stage.chatReply}</div>
+                            <div class="composer">
+                              <span>{stage.composerPlaceholder}</span>
+                              <i></i>
+                            </div>
+                          </aside>
+                        </div>
+                      </div>
+                      <div class="float-chip chip-a">{v.workspaceChip}</div>
+                    </div>
+                  )}
+
+                  {kind === 'formats' && (
+                    <div class="shot shot-formats">
+                      <div class="fmt-stack">
+                        <article class="fmt md">
+                          <header>
+                            <span class="badge">.md</span>
+                            <strong>{v.mdTitle}</strong>
+                          </header>
+                          <h5>{v.mdHeading}</h5>
+                          <p>{v.mdBody}</p>
+                          <ul>
+                            <li>{v.mdBullet1}</li>
+                            <li>{v.mdBullet2}</li>
+                          </ul>
+                        </article>
+                        <article class="fmt docx">
+                          <header>
+                            <span class="badge">.docx</span>
+                            <strong>{v.docxTitle}</strong>
+                          </header>
+                          <div class="docx-page">
+                            <div class="docx-title">{v.docxHeading}</div>
+                            <div class="docx-para"></div>
+                            <div class="docx-para short"></div>
+                            <div class="docx-table">
+                              <span></span><span></span><span></span><span></span>
+                            </div>
+                          </div>
+                        </article>
+                        <article class="fmt xlsx">
+                          <header>
+                            <span class="badge">.xlsx</span>
+                            <strong>{v.xlsxTitle}</strong>
+                          </header>
+                          <div class="sheet">
+                            <div class="sheet-row head"><i></i><i></i><i></i><i></i></div>
+                            <div class="sheet-row"><i class="fill"></i><i></i><i class="fill"></i><i></i></div>
+                            <div class="sheet-row"><i></i><i class="fill"></i><i></i><i class="fill"></i></div>
+                            <div class="sheet-row"><i class="fill"></i><i></i><i class="fill"></i><i></i></div>
+                          </div>
+                        </article>
+                      </div>
+                      <div class="float-chip chip-b">{v.formatsChip}</div>
+                    </div>
+                  )}
+
+                  {kind === 'providers' && (
+                    <div class="shot shot-providers">
+                      <div class="shot-window settings">
+                        <div class="shot-titlebar">
+                          <div class="lights"><i></i><i></i><i></i></div>
+                          <div class="title-center"><b>{v.settingsTitle}</b></div>
+                        </div>
+                        <div class="settings-body">
+                          <div class="settings-side">
+                            <span class="on">{v.settingsAi}</span>
+                            <span>{v.settingsGeneral}</span>
+                            <span>{v.settingsProject}</span>
+                          </div>
+                          <div class="settings-main">
+                            <h5>{v.providersTitle}</h5>
+                            <p class="muted">{v.providersSubtitle}</p>
+                            <div class="prov on">
+                              <div class="prov-icon anth"></div>
+                              <div>
+                                <strong>Anthropic</strong>
+                                <small>{v.connected}</small>
+                              </div>
+                              <em class="status ok">{v.active}</em>
+                            </div>
+                            <div class="prov">
+                              <div class="prov-icon oai"></div>
+                              <div>
+                                <strong>OpenAI</strong>
+                                <small>{v.keySaved}</small>
+                              </div>
+                              <em class="status">{v.ready}</em>
+                            </div>
+                            <div class="prov">
+                              <div class="prov-icon or"></div>
+                              <div>
+                                <strong>OpenRouter</strong>
+                                <small>{v.optional}</small>
+                              </div>
+                              <em class="status">{v.ready}</em>
+                            </div>
+                            <div class="model-bar">
+                              <span>{v.defaultModel}</span>
+                              <strong>Claude Sonnet ▾</strong>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="float-chip chip-c">{v.providersChip}</div>
+                    </div>
+                  )}
+
+                  {kind === 'graph' && (
+                    <div class="shot shot-graph">
+                      <div class="shot-window">
+                        <div class="shot-titlebar">
+                          <div class="lights"><i></i><i></i><i></i></div>
+                          <div class="title-center"><b>{v.graphTitle}</b></div>
+                        </div>
+                        <div class="graph-body">
+                          <div class="graph-canvas">
+                            <svg viewBox="0 0 420 240" class="kg">
+                              <defs>
+                                <linearGradient id="gAccent" x1="0" y1="0" x2="1" y2="1">
+                                  <stop offset="0%" stop-color="var(--app-accent)" stop-opacity="0.9" />
+                                  <stop offset="100%" stop-color="var(--app-accent)" stop-opacity="0.35" />
+                                </linearGradient>
+                                <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                                  <feGaussianBlur stdDeviation="4" result="blur" />
+                                  <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                  </feMerge>
+                                </filter>
+                              </defs>
+                              <line x1="90" y1="120" x2="210" y2="56" class="edge" />
+                              <line x1="90" y1="120" x2="210" y2="184" class="edge" />
+                              <line x1="210" y1="56" x2="330" y2="120" class="edge accent" />
+                              <line x1="210" y1="184" x2="330" y2="120" class="edge" />
+                              <line x1="210" y1="56" x2="210" y2="184" class="edge soft" />
+                              <g filter="url(#softGlow)">
+                                <circle cx="90" cy="120" r="28" class="node" />
+                                <circle cx="210" cy="56" r="24" class="node hot" />
+                                <circle cx="210" cy="184" r="24" class="node" />
+                                <circle cx="330" cy="120" r="30" class="node soft" />
+                              </g>
+                              <text x="90" y="124" text-anchor="middle" class="nlabel">PRD</text>
+                              <text x="210" y="60" text-anchor="middle" class="nlabel">Stories</text>
+                              <text x="210" y="188" text-anchor="middle" class="nlabel">Research</text>
+                              <text x="330" y="124" text-anchor="middle" class="nlabel">Decisions</text>
+                            </svg>
+                          </div>
+                          <aside class="backlinks">
+                            <div class="panel-label">{v.backlinks}</div>
+                            <div class="bl on">[[PRD]] → Stories</div>
+                            <div class="bl">[[Research]] → PRD</div>
+                            <div class="bl">[[Decisions]] ← Stories</div>
+                          </aside>
+                        </div>
+                      </div>
+                      <div class="float-chip chip-d">{v.graphChip}</div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature-row.is-reverse .feature-copy {
+    order: 2;
+  }
+  .feature-row.is-reverse .feature-art {
+    order: 1;
+  }
+
+  .feature-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    height: 1.75rem;
+    padding-inline: 0.55rem;
+    border-radius: 999px;
+    background: var(--color-accent-muted);
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .feature-art {
+    position: relative;
+  }
+
+  .art-stage {
+    position: relative;
+    isolation: isolate;
+    min-height: 22rem;
+    border-radius: 1.5rem;
+    padding: 1.25rem;
+    background:
+      radial-gradient(ellipse at 30% 20%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 55%),
+      linear-gradient(160deg, var(--color-subtle), var(--color-canvas));
+    border: 1px solid var(--color-line);
+    overflow: hidden;
+  }
+
+  .art-glow {
+    position: absolute;
+    inset: auto -10% -20% 20%;
+    height: 60%;
+    background: radial-gradient(circle, var(--color-glow), transparent 70%);
+    filter: blur(18px);
+    pointer-events: none;
+  }
+
+  .art-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--color-accent) 10%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 10%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+    pointer-events: none;
+  }
+
+  .shot {
+    position: relative;
+    z-index: 1;
+  }
+
+  .shot-window {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--app-border);
+    background: var(--app-bg);
+    box-shadow:
+      0 1px 0 color-mix(in srgb, white 40%, transparent) inset,
+      0 24px 50px rgba(20, 24, 32, 0.16);
+    transform: perspective(1200px) rotateX(2deg) rotateY(-3deg);
+    transition: transform 0.45s ease, box-shadow 0.45s ease;
+  }
+
+  .feature-art:hover .shot-window {
+    transform: perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(-4px);
+    box-shadow:
+      0 1px 0 color-mix(in srgb, white 40%, transparent) inset,
+      0 30px 60px rgba(20, 24, 32, 0.2);
+  }
+
+  .feature-row.is-reverse .shot-window {
+    transform: perspective(1200px) rotateX(2deg) rotateY(3deg);
+  }
+  .feature-row.is-reverse .feature-art:hover .shot-window {
+    transform: perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(-4px);
+  }
+
+  html.dark .shot-window {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.04) inset,
+      0 28px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .shot-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.4rem;
+    padding: 0 0.8rem;
+    background: var(--app-panel);
+    border-bottom: 1px solid var(--app-border);
+  }
+
+  .lights {
+    display: flex;
+    gap: 0.35rem;
+  }
+  .lights i {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: #ff5f57;
+  }
+  .lights i:nth-child(2) { background: #febc2e; }
+  .lights i:nth-child(3) { background: #28c840; }
+
+  .title-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    flex: 1;
+    min-width: 0;
+    font-size: 11px;
+    color: var(--app-ink-2);
+  }
+  .title-center b {
+    color: var(--app-ink);
+    font-weight: 650;
+  }
+  .title-center em {
+    font-style: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .title-center .sep {
+    width: 1px;
+    height: 0.7rem;
+    background: var(--app-border);
+  }
+  .pill {
+    border-radius: 6px;
+    background: var(--app-hover);
+    padding: 0.1rem 0.4rem;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .panel-label {
+    margin-bottom: 0.45rem;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--app-ink-3);
+  }
+
+  /* Workspace */
+  .ws-body {
+    display: grid;
+    grid-template-columns: 40px 0.9fr 1.45fr 1fr;
+    min-height: 17.5rem;
+  }
+
+  .ws-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.55rem 0.2rem;
+    background: var(--app-subtle);
+    border-right: 1px solid var(--app-border);
+  }
+  .rail-btn {
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid transparent;
+  }
+  .rail-btn.on {
+    background: var(--app-active);
+    border-color: var(--app-diff-border);
+  }
+  .rail-btn.bottom { margin-top: auto; }
+  .rail-btn:not(.on) {
+    background: color-mix(in srgb, var(--app-hover) 70%, transparent);
+  }
+
+  .ws-explorer,
+  .ws-ai {
+    background: var(--app-subtle);
+    border-right: 1px solid var(--app-border);
+    padding: 0.65rem;
+    min-width: 0;
+  }
+  .ws-ai { border-right: 0; display: flex; flex-direction: column; }
+
+  .ws-editor {
+    background: var(--app-panel);
+    border-right: 1px solid var(--app-border);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .search {
+    margin-bottom: 0.45rem;
+    border: 1px solid var(--app-border);
+    background: var(--app-panel);
+    border-radius: 8px;
+    padding: 0.35rem 0.5rem;
+    font-size: 10px;
+    color: var(--app-ink-3);
+  }
+
+  .file {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.2rem;
+    border-radius: 8px;
+    padding: 0.35rem 0.4rem;
+    font-size: 11px;
+    color: var(--app-ink-2);
+  }
+  .file.on {
+    background: var(--app-active);
+    color: var(--app-accent);
+    font-weight: 650;
+  }
+  .file.dim { opacity: 0.75; }
+
+  .tabs {
+    display: flex;
+    gap: 0.15rem;
+    padding: 0.3rem 0.3rem 0;
+    background: var(--app-bg);
+    border-bottom: 1px solid var(--app-border);
+  }
+  .tab {
+    max-width: 7.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0.4rem 0.55rem;
+    border-radius: 8px 8px 0 0;
+    font-size: 10.5px;
+    color: var(--app-ink-2);
+  }
+  .tab.on {
+    background: var(--app-panel);
+    color: var(--app-ink);
+    font-weight: 650;
+  }
+
+  .doc {
+    padding: 0.8rem 0.85rem 1rem;
+  }
+  .doc-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--app-ink-3);
+  }
+  .doc h4 {
+    margin: 0.35rem 0 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--app-ink);
+  }
+  .doc p {
+    margin: 0.45rem 0 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--app-ink-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .diff {
+    margin-top: 0.7rem;
+    border-radius: 10px;
+    border: 1px solid var(--app-diff-border);
+    background: var(--app-diff-bg);
+    overflow: hidden;
+  }
+  .diff-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--app-diff-border);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--app-accent);
+  }
+  .actions {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .actions em,
+  .actions b {
+    font-style: normal;
+    border-radius: 5px;
+    padding: 0.12rem 0.35rem;
+    font-size: 9.5px;
+  }
+  .actions em {
+    border: 1px solid var(--app-border);
+    background: var(--app-elevated);
+    color: var(--app-ink-2);
+    font-weight: 600;
+  }
+  .actions b {
+    background: var(--app-accent);
+    color: #fff;
+    font-weight: 700;
+  }
+  .diff code {
+    display: block;
+    padding: 0.2rem 0.55rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    color: var(--app-accent);
+  }
+  .diff code:last-child {
+    padding-bottom: 0.45rem;
+  }
+
+  .bubble {
+    border-radius: 10px;
+    padding: 0.5rem 0.55rem;
+    font-size: 10.5px;
+    line-height: 1.4;
+    margin-bottom: 0.4rem;
+  }
+  .bubble.user {
+    align-self: flex-end;
+    max-width: 95%;
+    background: var(--app-panel);
+    border: 1px solid var(--app-border);
+    color: var(--app-ink-2);
+  }
+  .bubble.bot {
+    background: var(--app-chat-bot);
+    border: 1px solid var(--app-diff-border);
+    color: var(--app-ink);
+  }
+  .composer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    border-radius: 10px;
+    border: 1px solid var(--app-border);
+    background: var(--app-elevated);
+    padding: 0.45rem 0.5rem;
+    font-size: 10px;
+    color: var(--app-ink-3);
+  }
+  .composer i {
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 999px;
+    background: var(--app-accent);
+    flex-shrink: 0;
+  }
+
+  /* Formats */
+  .shot-formats {
+    min-height: 19rem;
+    display: grid;
+    place-items: center;
+  }
+
+  .fmt-stack {
+    position: relative;
+    width: min(100%, 28rem);
+    height: 17rem;
+  }
+
+  .fmt {
+    position: absolute;
+    width: 68%;
+    border-radius: 14px;
+    border: 1px solid var(--app-border);
+    background: var(--app-panel);
+    box-shadow: 0 18px 40px rgba(20, 24, 32, 0.14);
+    padding: 0.85rem;
+    transition: transform 0.35s ease;
+  }
+
+  .fmt header {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+  }
+  .fmt .badge {
+    border-radius: 6px;
+    background: var(--app-active);
+    color: var(--app-accent);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 0.15rem 0.35rem;
+  }
+  .fmt strong {
+    font-size: 12px;
+    color: var(--app-ink);
+  }
+
+  .fmt.md {
+    inset-inline-start: 0;
+    top: 0.4rem;
+    z-index: 3;
+    transform: rotate(-3deg);
+  }
+  .fmt.docx {
+    inset-inline-start: 16%;
+    top: 2.4rem;
+    z-index: 2;
+    transform: rotate(1.5deg);
+  }
+  .fmt.xlsx {
+    inset-inline-start: 32%;
+    top: 5rem;
+    z-index: 1;
+    transform: rotate(4deg);
+  }
+
+  .shot-formats:hover .fmt.md { transform: rotate(-5deg) translateY(-6px); }
+  .shot-formats:hover .fmt.docx { transform: rotate(0deg) translateY(-2px); }
+  .shot-formats:hover .fmt.xlsx { transform: rotate(6deg) translateY(2px); }
+
+  .fmt.md h5 {
+    margin: 0 0 0.35rem;
+    font-size: 0.95rem;
+    color: var(--app-ink);
+  }
+  .fmt.md p,
+  .fmt.md li {
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--app-ink-2);
+  }
+  .fmt.md ul {
+    margin: 0.4rem 0 0;
+    padding-inline-start: 1rem;
+  }
+
+  .docx-page {
+    border-radius: 8px;
+    background: var(--app-elevated);
+    border: 1px solid var(--app-border);
+    padding: 0.65rem;
+  }
+  .docx-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--app-ink);
+    margin-bottom: 0.45rem;
+  }
+  .docx-para {
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--app-border);
+    margin-bottom: 0.3rem;
+  }
+  .docx-para.short { width: 70%; }
+  .docx-table {
+    margin-top: 0.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem;
+  }
+  .docx-table span {
+    height: 1.1rem;
+    border-radius: 4px;
+    background: var(--app-active);
+  }
+
+  .sheet {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--app-border);
+  }
+  .sheet-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--app-border);
+  }
+  .sheet-row i {
+    display: block;
+    height: 1.15rem;
+    background: var(--app-elevated);
+  }
+  .sheet-row.head i {
+    background: var(--app-hover);
+  }
+  .sheet-row i.fill {
+    background: color-mix(in srgb, var(--app-accent) 18%, var(--app-elevated));
+  }
+
+  /* Providers */
+  .settings-body {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    min-height: 17rem;
+  }
+  .settings-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 0.55rem;
+    background: var(--app-subtle);
+    border-right: 1px solid var(--app-border);
+  }
+  .settings-side span {
+    border-radius: 8px;
+    padding: 0.45rem 0.55rem;
+    font-size: 11px;
+    color: var(--app-ink-2);
+  }
+  .settings-side span.on {
+    background: var(--app-active);
+    color: var(--app-accent);
+    font-weight: 700;
+  }
+  .settings-main {
+    padding: 0.85rem;
+  }
+  .settings-main h5 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--app-ink);
+  }
+  .settings-main .muted {
+    margin: 0.3rem 0 0.75rem;
+    font-size: 11px;
+    color: var(--app-ink-3);
+  }
+  .prov {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 0.45rem;
+    border-radius: 12px;
+    border: 1px solid var(--app-border);
+    background: var(--app-elevated);
+    padding: 0.6rem 0.7rem;
+  }
+  .prov.on {
+    border-color: var(--app-diff-border);
+    background: var(--app-diff-bg);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--app-accent) 15%, transparent);
+  }
+  .prov-icon {
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 8px;
+  }
+  .prov-icon.anth { background: linear-gradient(135deg, #d4a574, #8b5e3c); }
+  .prov-icon.oai { background: linear-gradient(135deg, #7ddec0, #10a37f); }
+  .prov-icon.or { background: linear-gradient(135deg, #9aa4ff, #4f5bdb); }
+  .prov strong {
+    display: block;
+    font-size: 12px;
+    color: var(--app-ink);
+  }
+  .prov small {
+    font-size: 10px;
+    color: var(--app-ink-3);
+  }
+  .status {
+    border-radius: 999px;
+    padding: 0.15rem 0.45rem;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 700;
+    color: var(--app-ink-3);
+    background: var(--app-hover);
+  }
+  .status.ok {
+    color: var(--app-accent);
+    background: var(--app-active);
+  }
+  .model-bar {
+    margin-top: 0.55rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 10px;
+    border: 1px solid var(--app-border);
+    background: var(--app-panel);
+    padding: 0.55rem 0.7rem;
+    font-size: 11px;
+    color: var(--app-ink-2);
+  }
+  .model-bar strong { color: var(--app-ink); }
+
+  /* Graph */
+  .graph-body {
+    display: grid;
+    grid-template-columns: 1.5fr 0.85fr;
+    min-height: 16.5rem;
+  }
+  .graph-canvas {
+    background:
+      radial-gradient(circle at 55% 45%, color-mix(in srgb, var(--app-accent) 12%, transparent), transparent 45%),
+      var(--app-panel);
+    border-right: 1px solid var(--app-border);
+  }
+  .kg {
+    width: 100%;
+    height: 16.5rem;
+  }
+  .edge {
+    stroke: var(--app-border);
+    stroke-width: 2;
+  }
+  .edge.accent {
+    stroke: url(#gAccent);
+    stroke-width: 2.5;
+  }
+  .edge.soft {
+    stroke-dasharray: 4 4;
+    opacity: 0.7;
+  }
+  .node {
+    fill: var(--app-elevated);
+    stroke: var(--app-border);
+    stroke-width: 2;
+  }
+  .node.hot {
+    fill: var(--app-active);
+    stroke: var(--app-accent);
+    stroke-width: 2.5;
+  }
+  .node.soft {
+    fill: var(--app-subtle);
+  }
+  .nlabel {
+    fill: var(--app-ink);
+    font-size: 11px;
+    font-weight: 700;
+    font-family: inherit;
+  }
+  .backlinks {
+    background: var(--app-subtle);
+    padding: 0.75rem;
+  }
+  .bl {
+    margin-bottom: 0.35rem;
+    border-radius: 8px;
+    border: 1px solid var(--app-border);
+    background: var(--app-panel);
+    padding: 0.45rem 0.5rem;
+    font-size: 10.5px;
+    color: var(--app-ink-2);
+  }
+  .bl.on {
+    border-color: var(--app-diff-border);
+    background: var(--app-active);
+    color: var(--app-accent);
+    font-weight: 650;
+  }
+
+  .float-chip {
+    position: absolute;
+    z-index: 4;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: color-mix(in srgb, var(--color-panel) 88%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 28px rgba(20, 24, 32, 0.12);
+    padding: 0.45rem 0.75rem;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-ink);
+    animation: chip-float 4.5s ease-in-out infinite;
+  }
+  .chip-a { inset-inline-end: 0.4rem; top: 1.1rem; }
+  .chip-b { inset-inline-start: 0.3rem; bottom: 1rem; }
+  .chip-c { inset-inline-end: 0.2rem; bottom: 1.2rem; }
+  .chip-d { inset-inline-start: 0.5rem; top: 1rem; }
+
+  @keyframes chip-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .float-chip { animation: none; }
+    .shot-window,
+    .feature-art:hover .shot-window,
+    .fmt {
+      transition: none;
+      transform: none !important;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .feature-row.is-reverse .feature-copy,
+    .feature-row.is-reverse .feature-art {
+      order: initial;
+    }
+    .shot-window,
+    .feature-row.is-reverse .shot-window {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .ws-body {
+      grid-template-columns: 1fr;
+    }
+    .ws-rail { display: none; }
+    .ws-explorer,
+    .ws-editor,
+    .ws-ai {
+      border-right: 0;
+      border-bottom: 1px solid var(--app-border);
+    }
+    .ws-ai { border-bottom: 0; min-height: 10rem; }
+    .settings-body,
+    .graph-body {
+      grid-template-columns: 1fr;
+    }
+    .settings-side {
+      flex-direction: row;
+      border-right: 0;
+      border-bottom: 1px solid var(--app-border);
+    }
+    .fmt-stack {
+      height: 20rem;
+      width: 100%;
+    }
+    .fmt { width: 78%; }
+    .fmt.md { inset-inline-start: 4%; }
+    .fmt.docx { inset-inline-start: 12%; }
+    .fmt.xlsx { inset-inline-start: 20%; }
+  }
+</style>

@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Aligned with DocSpace app light tokens */
+  --color-canvas: #eef0f3;
+  --color-panel: #f6f7f9;
+  --color-subtle: #ebecf0;
+  --color-ink: #1f2128;
+  --color-ink-secondary: #3f424c;
+  --color-ink-muted: #6f727c;
+  --color-line: #dbdce2;
+  --color-accent: #2d9459;
+  --color-accent-hover: #257a4a;
+  --color-accent-muted: #ddeee4;
+  --color-accent-fg: #ffffff;
+  --color-glow: rgba(45, 148, 89, 0.16);
+
+  /* App mock tokens */
+  --app-bg: #e4e5e8;
+  --app-panel: #f2f3f5;
+  --app-subtle: #ebecf0;
+  --app-elevated: #f6f7f9;
+  --app-hover: #e0e1e6;
+  --app-active: #ddeee4;
+  --app-ink: #33343a;
+  --app-ink-2: #5c5d66;
+  --app-ink-3: #83848e;
+  --app-border: #dbdce2;
+  --app-accent: #2d9459;
+  --app-diff-bg: #f4faf6;
+  --app-diff-border: #cfe3d7;
+  --app-chat-bot: #ddeee4;
+  --app-shadow: 0 28px 64px rgba(40, 42, 48, 0.14);
+
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-fa: 'Vazirmatn', Tahoma, sans-serif;
+  color-scheme: light;
+}
+
+html.dark {
+  --color-canvas: #1a1b20;
+  --color-panel: #282a31;
+  --color-subtle: #23252b;
+  --color-ink: #e8e9ee;
+  --color-ink-secondary: #b3b5be;
+  --color-ink-muted: #8a8c96;
+  --color-line: #3a3c45;
+  --color-accent: #45c47a;
+  --color-accent-hover: #5ad08b;
+  --color-accent-muted: #243a2e;
+  --color-accent-fg: #0f1512;
+  --color-glow: rgba(69, 196, 122, 0.14);
+
+  --app-bg: #1e1f24;
+  --app-panel: #282a31;
+  --app-subtle: #23252b;
+  --app-elevated: #30323a;
+  --app-hover: #353740;
+  --app-active: #2a4034;
+  --app-ink: #e4e5ea;
+  --app-ink-2: #b3b5be;
+  --app-ink-3: #8a8c96;
+  --app-border: #34363f;
+  --app-accent: #45c47a;
+  --app-diff-bg: #243a2e;
+  --app-diff-border: #2f4a3a;
+  --app-chat-bot: #243a2e;
+  --app-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-body antialiased;
+    font-feature-settings: 'ss01' on, 'kern' on;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html[lang='fa'],
+  html[lang='fa'] body,
+  html[dir='rtl'] body {
+    font-family: var(--font-fa), system-ui, sans-serif;
+  }
+
+  html[lang='fa'] .font-display,
+  html[lang='fa'] .display,
+  html[lang='fa'] .btn,
+  html[lang='fa'] button,
+  html[lang='fa'] input,
+  html[lang='fa'] select,
+  html[lang='fa'] textarea,
+  html[lang='fa'] h1,
+  html[lang='fa'] h2,
+  html[lang='fa'] h3,
+  html[lang='fa'] h4,
+  html[lang='fa'] h5,
+  html[lang='fa'] h6 {
+    font-family: var(--font-fa), system-ui, sans-serif !important;
+  }
+
+  ::selection {
+    background: var(--color-accent-muted);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .section-pad {
+    @apply px-5 sm:px-8 lg:px-10;
+  }
+
+  .section-y {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-accent;
+  }
+
+  .display {
+    @apply font-display font-semibold tracking-tight text-ink;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-control px-5 py-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  .btn:focus-visible {
+    --tw-ring-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-accent-fg hover:bg-accent-hover;
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--color-accent) 28%, transparent);
+  }
+
+  .btn-secondary {
+    @apply btn border border-line bg-panel text-ink hover:bg-subtle;
+  }
+
+  .btn-disabled {
+    @apply btn cursor-not-allowed border border-line bg-subtle text-ink-muted;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-control border border-line bg-panel text-ink transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2;
+  }
+
+  .icon-btn:focus-visible {
+    --tw-ring-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  }
+}
+
+@layer utilities {
+  .fade-up {
+    animation: fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .fade-up-delay-1 {
+    animation-delay: 0.08s;
+  }
+
+  .fade-up-delay-2 {
+    animation-delay: 0.16s;
+  }
+
+  .fade-up-delay-3 {
+    animation-delay: 0.24s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up,
+    .fade-up-delay-1,
+    .fade-up-delay-2,
+    .fade-up-delay-3 {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

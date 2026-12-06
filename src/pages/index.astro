@@ -1,0 +1,31 @@
+---
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DocSpace</title>
+    <script is:inline>
+      (function () {
+        const supported = ['en', 'fa'];
+        const stored = localStorage.getItem('docspace-lang');
+        if (stored && supported.includes(stored)) {
+          location.replace('/' + stored + '/');
+          return;
+        }
+        const langs = (navigator.languages || [navigator.language || 'en']).map(function (l) {
+          return String(l).slice(0, 2).toLowerCase();
+        });
+        const match = langs.find(function (l) {
+          return supported.includes(l);
+        });
+        location.replace('/' + (match || 'en') + '/');
+      })();
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0;url=/en/" />
+    </noscript>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,99 @@
+---
+import type { Locale } from '../i18n/config';
+import type { Messages } from '../i18n';
+import LangSwitcher from './LangSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  locale: Locale;
+  messages: Messages;
+}
+
+const { locale, messages } = Astro.props;
+const base = `/${locale}`;
+---
+
+<header class="sticky top-0 z-50 border-b border-line/80 bg-canvas/85 backdrop-blur-md">
+  <div class="section-pad mx-auto flex max-w-content items-center justify-between gap-4 py-3.5">
+    <a href={`${base}/`} class="group flex items-center gap-2.5">
+      <img
+        src="/app-icon.png"
+        alt=""
+        width="32"
+        height="32"
+        class="h-8 w-8 rounded-[9px] shadow-soft"
+        aria-hidden="true"
+      />
+      <span class="font-display text-lg font-semibold tracking-tight text-ink">DocSpace</span>
+    </a>
+
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Primary">
+      <a class="text-sm font-medium text-ink-secondary hover:text-ink" href={`${base}/#features`}>
+        {messages.nav.features}
+      </a>
+      <a class="text-sm font-medium text-ink-secondary hover:text-ink" href={`${base}/#how-it-works`}>
+        {messages.nav.howItWorks}
+      </a>
+      <a class="text-sm font-medium text-ink-secondary hover:text-ink" href={`${base}/#downloads`}>
+        {messages.nav.downloads}
+      </a>
+      <a class="text-sm font-medium text-ink-secondary hover:text-ink" href={`${base}/#faq`}>
+        {messages.nav.faq}
+      </a>
+      <a class="text-sm font-medium text-ink-secondary hover:text-ink" href={`${base}/#contact`}>
+        {messages.nav.contact}
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <ThemeToggle labelLight={messages.nav.themeLight} labelDark={messages.nav.themeDark} />
+      <LangSwitcher locale={locale} />
+      <a class="btn-primary hidden sm:inline-flex" href={`${base}/#downloads`}>
+        {messages.nav.download}
+      </a>
+      <button
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-control border border-line bg-panel text-ink md:hidden"
+        data-mobile-nav-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Menu"
+      >
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          ></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="hidden border-t border-line bg-panel md:hidden" data-mobile-nav>
+    <nav class="section-pad flex flex-col gap-1 py-3" aria-label="Mobile">
+      <a class="rounded-control px-3 py-2.5 text-sm font-medium text-ink hover:bg-subtle" href={`${base}/#features`}>
+        {messages.nav.features}
+      </a>
+      <a class="rounded-control px-3 py-2.5 text-sm font-medium text-ink hover:bg-subtle" href={`${base}/#how-it-works`}>
+        {messages.nav.howItWorks}
+      </a>
+      <a class="rounded-control px-3 py-2.5 text-sm font-medium text-ink hover:bg-subtle" href={`${base}/#downloads`}>
+        {messages.nav.downloads}
+      </a>
+      <a class="rounded-control px-3 py-2.5 text-sm font-medium text-ink hover:bg-subtle" href={`${base}/#faq`}>
+        {messages.nav.faq}
+      </a>
+      <a class="rounded-control px-3 py-2.5 text-sm font-medium text-ink hover:bg-subtle" href={`${base}/#contact`}>
+        {messages.nav.contact}
+      </a>
+      <a class="btn-primary mt-2" href={`${base}/#downloads`}>{messages.nav.download}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-mobile-nav-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-mobile-nav]');
+  toggle?.addEventListener('click', () => {
+    const open = panel?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+</script>

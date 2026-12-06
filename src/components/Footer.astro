@@ -1,0 +1,61 @@
+---
+import type { Locale } from '../i18n/config';
+import type { Messages } from '../i18n';
+import { tReplace } from '../i18n';
+import { links, hasGithub } from '../data/links';
+
+interface Props {
+  locale: Locale;
+  messages: Messages;
+}
+
+const { locale, messages } = Astro.props;
+const base = `/${locale}`;
+const year = new Date().getFullYear();
+const githubReady = hasGithub();
+---
+
+<footer class="border-t border-line bg-panel">
+  <div class="section-pad mx-auto flex max-w-content flex-col gap-8 py-12 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <img
+          src="/app-icon.png"
+          alt=""
+          width="32"
+          height="32"
+          class="h-8 w-8 rounded-lg"
+          aria-hidden="true"
+        />
+        <span class="font-display text-lg font-semibold">DocSpace</span>
+      </div>
+      <p class="mt-3 max-w-sm text-sm text-ink-secondary">{messages.footer.tagline}</p>
+      <div class="mt-4 flex flex-wrap gap-3 text-sm font-medium">
+        <a class="text-accent hover:underline" href={`mailto:${links.email}`}>{links.email}</a>
+        <a class="text-accent hover:underline" href={links.telegram} target="_blank" rel="noopener noreferrer">
+          {messages.contact.telegramLabel}
+        </a>
+        {
+          githubReady ? (
+            <a class="text-accent hover:underline" href={links.github!} target="_blank" rel="noopener noreferrer">
+              {messages.contact.githubLabel}
+            </a>
+          ) : null
+        }
+      </div>
+    </div>
+
+    <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink-secondary" aria-label="Footer">
+      <a class="hover:text-ink" href={`${base}/#features`}>{messages.footer.links.features}</a>
+      <a class="hover:text-ink" href={`${base}/#downloads`}>{messages.footer.links.downloads}</a>
+      <a class="hover:text-ink" href={`${base}/#faq`}>{messages.footer.links.faq}</a>
+      <a class="hover:text-ink" href={`${base}/#contact`}>{messages.footer.links.contact}</a>
+    </nav>
+  </div>
+
+  <div class="border-t border-line">
+    <p class="section-pad mx-auto max-w-content py-5 text-xs text-ink-muted">
+      {tReplace(messages.footer.rights, { year })}
+    </p>
+  </div>
+</footer>

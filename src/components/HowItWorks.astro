@@ -1,0 +1,293 @@
+---
+import type { Messages } from '../i18n';
+
+interface Props {
+  messages: Messages;
+}
+
+const { messages } = Astro.props;
+const section = messages.howItWorks;
+const stage = messages.productStage;
+---
+
+<section class="section-pad section-y border-y border-line bg-panel" id="how-it-works">
+  <div class="mx-auto max-w-content">
+    <p class="eyebrow">{section.eyebrow}</p>
+    <h2 class="display mt-3 max-w-3xl text-3xl sm:text-4xl">{section.title}</h2>
+
+    <ol class="mt-12 grid gap-6 lg:grid-cols-3">
+      {
+        section.steps.map((step, index) => (
+          <li class="hiw-card">
+            <div class="hiw-art" aria-hidden="true">
+              {index === 0 && (
+                <div class="hiw-window">
+                  <div class="hiw-bar"><i></i><i></i><i></i></div>
+                  <div class="hiw-open">
+                    <div class="folder-stack">
+                      <span class="folder back"></span>
+                      <span class="folder front">
+                        <b>{stage.projectName}</b>
+                        <small>{stage.localBadge}</small>
+                      </span>
+                    </div>
+                    <div class="file-list">
+                      <em class="on">{stage.fileTree[0]}</em>
+                      <em>{stage.fileTree[1]}</em>
+                      <em>{stage.fileTree[2]}</em>
+                    </div>
+                  </div>
+                </div>
+              )}
+              {index === 1 && (
+                <div class="hiw-window">
+                  <div class="hiw-bar"><i></i><i></i><i></i></div>
+                  <div class="hiw-ask">
+                    <div class="ask-user">{stage.chatPrompt}</div>
+                    <div class="ask-bot">{stage.chatReply}</div>
+                    <div class="ask-input">
+                      <span>{stage.composerPlaceholder}</span>
+                      <b></b>
+                    </div>
+                  </div>
+                </div>
+              )}
+              {index === 2 && (
+                <div class="hiw-window">
+                  <div class="hiw-bar"><i></i><i></i><i></i></div>
+                  <div class="hiw-review">
+                    <div class="review-head">
+                      <span>{stage.diffLabel}</span>
+                      <div>
+                        <em>{stage.reject}</em>
+                        <b>{stage.accept}</b>
+                      </div>
+                    </div>
+                    <code>{stage.diffLine1}</code>
+                    <code>{stage.diffLine2}</code>
+                    <div class="review-note">{stage.editorTitle}</div>
+                  </div>
+                </div>
+              )}
+            </div>
+            <div class="hiw-num">{String(index + 1).padStart(2, '0')}</div>
+            <h3 class="mt-3 font-display text-lg font-semibold text-ink">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-secondary">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .hiw-card {
+    border-radius: 1.1rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-canvas);
+    padding: 1rem;
+    box-shadow: var(--shadow-soft, 0 1px 2px rgba(15, 23, 42, 0.04));
+  }
+
+  .hiw-art {
+    margin-bottom: 0.85rem;
+  }
+
+  .hiw-window {
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--app-border);
+    background: var(--app-panel);
+    box-shadow: 0 14px 30px rgba(20, 24, 32, 0.1);
+    min-height: 9.5rem;
+  }
+
+  .hiw-bar {
+    display: flex;
+    gap: 0.3rem;
+    padding: 0.55rem 0.7rem;
+    background: var(--app-subtle);
+    border-bottom: 1px solid var(--app-border);
+  }
+  .hiw-bar i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: #ff5f57;
+  }
+  .hiw-bar i:nth-child(2) { background: #febc2e; }
+  .hiw-bar i:nth-child(3) { background: #28c840; }
+
+  .hiw-open {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 0.55rem;
+    padding: 0.7rem;
+  }
+
+  .folder-stack {
+    position: relative;
+    min-height: 5.5rem;
+  }
+  .folder {
+    position: absolute;
+    inset-inline: 0.2rem;
+    border-radius: 10px;
+  }
+  .folder.back {
+    top: 0.35rem;
+    height: 4.4rem;
+    background: color-mix(in srgb, var(--app-accent) 18%, var(--app-hover));
+    transform: rotate(-3deg);
+  }
+  .folder.front {
+    top: 0.9rem;
+    height: 4.5rem;
+    border: 1px solid var(--app-diff-border);
+    background: var(--app-diff-bg);
+    padding: 0.65rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.15rem;
+  }
+  .folder.front b {
+    font-size: 12px;
+    color: var(--app-ink);
+  }
+  .folder.front small {
+    font-size: 10px;
+    color: var(--app-accent);
+    font-weight: 700;
+  }
+
+  .file-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+  .file-list em {
+    font-style: normal;
+    border-radius: 8px;
+    border: 1px solid var(--app-border);
+    background: var(--app-elevated);
+    padding: 0.35rem 0.45rem;
+    font-size: 10.5px;
+    color: var(--app-ink-2);
+  }
+  .file-list em.on {
+    border-color: var(--app-diff-border);
+    background: var(--app-active);
+    color: var(--app-accent);
+    font-weight: 700;
+  }
+
+  .hiw-ask {
+    padding: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .ask-user,
+  .ask-bot {
+    border-radius: 10px;
+    padding: 0.45rem 0.55rem;
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+  .ask-user {
+    align-self: flex-end;
+    max-width: 92%;
+    background: var(--app-elevated);
+    border: 1px solid var(--app-border);
+    color: var(--app-ink-2);
+  }
+  .ask-bot {
+    background: var(--app-chat-bot);
+    border: 1px solid var(--app-diff-border);
+    color: var(--app-ink);
+  }
+  .ask-input {
+    margin-top: 0.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 10px;
+    border: 1px solid var(--app-border);
+    background: var(--app-elevated);
+    padding: 0.4rem 0.45rem;
+    font-size: 10px;
+    color: var(--app-ink-3);
+  }
+  .ask-input b {
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 999px;
+    background: var(--app-accent);
+  }
+
+  .hiw-review {
+    padding: 0.65rem;
+  }
+  .review-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-bottom: 0.45rem;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--app-accent);
+  }
+  .review-head div {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .review-head em,
+  .review-head b {
+    font-style: normal;
+    border-radius: 5px;
+    padding: 0.12rem 0.35rem;
+    font-size: 9.5px;
+  }
+  .review-head em {
+    border: 1px solid var(--app-border);
+    background: var(--app-elevated);
+    color: var(--app-ink-2);
+    font-weight: 600;
+  }
+  .review-head b {
+    background: var(--app-accent);
+    color: #fff;
+  }
+  .hiw-review code {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    color: var(--app-accent);
+    line-height: 1.45;
+  }
+  .review-note {
+    margin-top: 0.55rem;
+    border-radius: 8px;
+    border: 1px dashed var(--app-border);
+    background: var(--app-elevated);
+    padding: 0.4rem 0.5rem;
+    font-size: 10.5px;
+    color: var(--app-ink-2);
+  }
+
+  .hiw-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background: var(--color-accent-muted);
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+</style>

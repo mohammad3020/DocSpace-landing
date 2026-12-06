@@ -1,0 +1,721 @@
+---
+import type { Messages } from '../i18n';
+
+interface Props {
+  messages: Messages;
+}
+
+const { messages } = Astro.props;
+const stage = messages.productStage;
+
+const tabs = [
+  {
+    id: 'prd',
+    name: stage.tabName,
+    title: stage.editorTitle,
+    body: stage.editorBody,
+    showDiff: true,
+  },
+  {
+    id: 'stories',
+    name: stage.fileTree[1],
+    title: stage.tab2Title,
+    body: stage.tab2Body,
+    showDiff: false,
+  },
+  {
+    id: 'research',
+    name: stage.fileTree[2] + '.md',
+    title: stage.tab3Title,
+    body: stage.tab3Body,
+    showDiff: false,
+  },
+];
+
+const tree = [
+  { name: stage.fileTree[2], kind: 'folder' as const, indent: 0, file: null },
+  { name: stage.fileTree[0], kind: 'file' as const, indent: 1, file: 'prd' },
+  { name: stage.fileTree[1], kind: 'file' as const, indent: 1, file: 'stories' },
+  { name: tabs[2].name, kind: 'file' as const, indent: 1, file: 'research' },
+  { name: stage.fileTree[3], kind: 'folder' as const, indent: 0, file: null },
+];
+---
+
+<section class="section-pad relative pb-4 pt-2 sm:pb-8" aria-label="Product preview">
+  <div class="mx-auto max-w-content">
+    <p class="mb-3 text-center text-xs font-medium text-ink-muted sm:text-sm">
+      {stage.hint}
+    </p>
+    <div class="app-stage relative">
+      <div class="app-stage-glow" aria-hidden="true"></div>
+
+      <div class="app-window" dir="ltr" data-app-demo>
+        <div class="app-titlebar">
+          <div class="flex items-center gap-1.5">
+            <span class="traffic red"></span>
+            <span class="traffic yellow"></span>
+            <span class="traffic green"></span>
+          </div>
+          <div class="flex min-w-0 flex-1 items-center justify-center gap-2 px-3">
+            <span class="title-brand">DocSpace</span>
+            <span class="title-sep"></span>
+            <span class="title-project">{stage.projectName}</span>
+            <span class="local-badge">{stage.localBadge}</span>
+          </div>
+          <div class="w-[52px]"></div>
+        </div>
+
+        <div class="app-body">
+          <aside class="activity-bar" aria-hidden="true">
+            <span class="activity-btn is-active">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h4A1.5 1.5 0 0 1 11 5.5v4A1.5 1.5 0 0 1 9.5 11h-4A1.5 1.5 0 0 1 4 9.5v-4ZM13 5.5A1.5 1.5 0 0 1 14.5 4h4A1.5 1.5 0 0 1 20 5.5v4A1.5 1.5 0 0 1 18.5 11h-4A1.5 1.5 0 0 1 13 9.5v-4ZM4 14.5A1.5 1.5 0 0 1 5.5 13h4A1.5 1.5 0 0 1 11 14.5v4A1.5 1.5 0 0 1 9.5 20h-4A1.5 1.5 0 0 1 4 18.5v-4ZM13 14.5A1.5 1.5 0 0 1 14.5 13h4A1.5 1.5 0 0 1 20 14.5v4A1.5 1.5 0 0 1 18.5 20h-4A1.5 1.5 0 0 1 13 18.5v-4Z" stroke="currentColor" stroke-width="1.6"></path></svg>
+            </span>
+            <span class="activity-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"></circle><path d="M16.5 16.5 20 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+            </span>
+            <span class="activity-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="7" r="2" stroke="currentColor" stroke-width="1.6"></circle><circle cx="17.5" cy="7" r="2" stroke="currentColor" stroke-width="1.6"></circle><circle cx="12" cy="17" r="2" stroke="currentColor" stroke-width="1.6"></circle><path d="M8.3 8.3 10.7 15.2M15.7 8.3 13.3 15.2M8.5 7h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+            </span>
+            <span class="activity-btn mt-auto">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+            </span>
+          </aside>
+
+          <aside class="explorer-pane">
+            <div class="pane-header">
+              <span>{stage.explorer}</span>
+            </div>
+            <div class="px-2 pb-2">
+              <div class="search-field">{stage.searchPlaceholder}</div>
+            </div>
+            <ul class="tree">
+              {
+                tree.map((item) => (
+                  <li>
+                    <button
+                      type="button"
+                      class:list={['tree-row', item.file === 'prd' && 'is-active']}
+                      style={`padding-inline-start: ${10 + item.indent * 14}px`}
+                      data-tree-file={item.file ?? undefined}
+                      disabled={!item.file}
+                    >
+                      {item.kind === 'folder' ? (
+                        <svg class="tree-icon" width="14" height="14" viewBox="0 0 24 24" fill="none">
+                          <path d="M3.5 8.5V7a2 2 0 0 1 2-2h4.2l1.6 1.6H18.5a2 2 0 0 1 2 2v8.4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V8.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                        </svg>
+                      ) : (
+                        <svg class="tree-icon" width="14" height="14" viewBox="0 0 24 24" fill="none">
+                          <path d="M7 3.5h7.2L18.5 8v12.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                          <path d="M14 3.5V8h4.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                        </svg>
+                      )}
+                      <span class="truncate">{item.name}</span>
+                    </button>
+                  </li>
+                ))
+              }
+            </ul>
+          </aside>
+
+          <div class="editor-pane">
+            <div class="tab-bar" role="tablist" aria-label="Open files">
+              {
+                tabs.map((tab, index) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class:list={['tab', index === 0 && 'is-active']}
+                    aria-selected={index === 0}
+                    data-tab={tab.id}
+                  >
+                    <span class="truncate">{tab.name}</span>
+                  </button>
+                ))
+              }
+            </div>
+
+            {
+              tabs.map((tab, index) => (
+                <div
+                  class:list={['editor-body', index !== 0 && 'is-hidden']}
+                  data-tab-panel={tab.id}
+                  role="tabpanel"
+                >
+                  <p class="editor-meta">{stage.editor}</p>
+                  <h3 class="editor-title">{tab.title}</h3>
+                  <p class="editor-copy">{tab.body}</p>
+                  {tab.showDiff ? (
+                    <div class="diff-card">
+                      <div class="diff-head">
+                        <span class="diff-dot"></span>
+                        {stage.diffLabel}
+                        <div class="ms-auto flex gap-1.5">
+                          <span class="diff-btn reject">{stage.reject}</span>
+                          <span class="diff-btn accept">{stage.accept}</span>
+                        </div>
+                      </div>
+                      <pre class="diff-lines"><span class="add">{stage.diffLine1}</span>
+<span class="add">{stage.diffLine2}</span></pre>
+                    </div>
+                  ) : (
+                    <div class="lines-sketch" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                  )}
+                </div>
+              ))
+            }
+          </div>
+
+          <aside class="assistant-pane">
+            <div class="pane-header">
+              <span class="flex items-center gap-1.5">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3.5 13.8 9h5.7l-4.6 3.4 1.8 5.6L12 14.7 7.3 18l1.8-5.6L4.5 9h5.7L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+                {stage.assistant}
+              </span>
+              <span class="model-pill">{stage.modelName}</span>
+            </div>
+
+            <div class="chat-stack" data-chat-stack>
+              <div class="chat-bubble user">{stage.chatPrompt}</div>
+              <div class="chat-bubble bot">{stage.chatReply}</div>
+            </div>
+
+            <form class="composer" data-composer>
+              <label class="sr-only" for="demo-prompt">{stage.composerPlaceholder}</label>
+              <textarea
+                id="demo-prompt"
+                class="composer-input"
+                rows="2"
+                placeholder={stage.composerPlaceholder}
+                data-composer-input
+              ></textarea>
+              <div class="composer-toolbar">
+                <span class="model-pill soft">{stage.modelName}</span>
+                <button type="submit" class="send-btn" aria-label="Send" data-composer-send>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 12.5V3.5M8 3.5 4 7.5M8 3.5l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+              </div>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ demoReply: stage.demoReply }}>
+  const root = document.querySelector('[data-app-demo]');
+  if (root) {
+    const activateTab = (id: string) => {
+      root.querySelectorAll('[data-tab]').forEach((tab) => {
+        const active = tab.getAttribute('data-tab') === id;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+      root.querySelectorAll('[data-tab-panel]').forEach((panel) => {
+        panel.classList.toggle('is-hidden', panel.getAttribute('data-tab-panel') !== id);
+      });
+      root.querySelectorAll('[data-tree-file]').forEach((row) => {
+        row.classList.toggle('is-active', row.getAttribute('data-tree-file') === id);
+      });
+    };
+
+    root.querySelectorAll('[data-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.getAttribute('data-tab');
+        if (id) activateTab(id);
+      });
+    });
+
+    root.querySelectorAll('[data-tree-file]').forEach((row) => {
+      row.addEventListener('click', () => {
+        const id = row.getAttribute('data-tree-file');
+        if (id) activateTab(id);
+      });
+    });
+
+    const form = root.querySelector('[data-composer]');
+    const input = root.querySelector<HTMLTextAreaElement>('[data-composer-input]');
+    const stack = root.querySelector('[data-chat-stack]');
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = input?.value.trim();
+      if (!text || !stack || !input) return;
+
+      const user = document.createElement('div');
+      user.className = 'chat-bubble user';
+      user.textContent = text;
+      stack.appendChild(user);
+
+      input.value = '';
+      stack.scrollTop = stack.scrollHeight;
+
+      window.setTimeout(() => {
+        const bot = document.createElement('div');
+        bot.className = 'chat-bubble bot';
+        bot.textContent = demoReply;
+        stack.appendChild(bot);
+        stack.scrollTop = stack.scrollHeight;
+      }, 450);
+    });
+
+    input?.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        form?.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      }
+    });
+  }
+</script>
+
+<style>
+  .app-stage {
+    position: relative;
+    padding: 0.35rem;
+  }
+
+  .app-stage-glow {
+    position: absolute;
+    inset: 8% 6% auto;
+    height: 70%;
+    background: radial-gradient(ellipse at center, var(--color-glow), transparent 68%);
+    filter: blur(8px);
+    pointer-events: none;
+  }
+
+  .app-window {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--app-border);
+    background: var(--app-bg);
+    box-shadow:
+      0 1px 2px rgba(40, 42, 48, 0.05),
+      var(--app-shadow);
+  }
+
+  .app-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    background: var(--app-panel);
+    border-bottom: 1px solid var(--app-border);
+  }
+
+  .traffic {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 999px;
+  }
+  .traffic.red { background: #ff5f57; }
+  .traffic.yellow { background: #febc2e; }
+  .traffic.green { background: #28c840; }
+
+  .title-brand {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--app-ink);
+  }
+  .title-sep {
+    width: 1px;
+    height: 0.75rem;
+    background: var(--app-border);
+  }
+  .title-project {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--app-ink-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .local-badge {
+    border-radius: 6px;
+    background: var(--app-hover);
+    padding: 0.1rem 0.4rem;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--app-ink-2);
+  }
+
+  .app-body {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 0.95fr) minmax(0, 1.55fr) minmax(0, 1.05fr);
+    min-height: 28rem;
+  }
+
+  .activity-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.5rem 0.25rem;
+    background: var(--app-subtle);
+    border-right: 1px solid var(--app-border);
+  }
+
+  .activity-btn {
+    display: grid;
+    place-items: center;
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 9px;
+    color: var(--app-ink-2);
+  }
+  .activity-btn.is-active {
+    color: var(--app-accent);
+    background: var(--app-active);
+  }
+
+  .explorer-pane,
+  .assistant-pane {
+    background: var(--app-subtle);
+    border-right: 1px solid var(--app-border);
+    min-width: 0;
+  }
+
+  .assistant-pane {
+    border-right: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .editor-pane {
+    background: var(--app-panel);
+    border-right: 1px solid var(--app-border);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pane-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.7rem 0.8rem 0.45rem;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--app-ink-3);
+  }
+
+  .search-field {
+    border: 1px solid var(--app-border);
+    background: var(--app-panel);
+    border-radius: 8px;
+    padding: 0.4rem 0.55rem;
+    font-size: 11px;
+    color: var(--app-ink-3);
+  }
+
+  .tree {
+    list-style: none;
+    margin: 0;
+    padding: 0.15rem 0.35rem 0.75rem;
+  }
+
+  .tree-row {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.1rem 0;
+    padding-block: 0.32rem;
+    padding-inline-end: 0.45rem;
+    border-radius: 8px;
+    border: 0;
+    background: transparent;
+    font-size: 12.5px;
+    color: var(--app-ink-2);
+    text-align: start;
+    cursor: default;
+  }
+
+  .tree-row:not(:disabled) {
+    cursor: pointer;
+  }
+
+  .tree-row:not(:disabled):hover {
+    background: var(--app-hover);
+  }
+
+  .tree-row.is-active {
+    background: var(--app-active);
+    color: var(--app-accent);
+    font-weight: 600;
+  }
+
+  .tree-icon {
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+
+  .tab-bar {
+    display: flex;
+    gap: 0.15rem;
+    padding: 0.35rem 0.35rem 0;
+    background: var(--app-bg);
+    border-bottom: 1px solid var(--app-border);
+    overflow-x: auto;
+  }
+
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    max-width: 11rem;
+    padding: 0.45rem 0.7rem;
+    border: 0;
+    border-radius: 8px 8px 0 0;
+    background: transparent;
+    font-size: 12px;
+    color: var(--app-ink-2);
+    cursor: pointer;
+  }
+
+  .tab.is-active {
+    background: var(--app-panel);
+    color: var(--app-ink);
+    font-weight: 600;
+  }
+
+  .editor-body {
+    padding: 1rem 1.15rem 1.25rem;
+  }
+
+  .editor-body.is-hidden {
+    display: none;
+  }
+
+  .editor-meta {
+    margin: 0 0 0.45rem;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--app-ink-3);
+  }
+
+  .editor-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--app-ink);
+  }
+
+  .editor-copy {
+    margin: 0.7rem 0 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--app-ink-2);
+  }
+
+  .lines-sketch {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .lines-sketch span {
+    display: block;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--app-border);
+  }
+  .lines-sketch span:nth-child(1) { width: 88%; }
+  .lines-sketch span:nth-child(2) { width: 100%; }
+  .lines-sketch span:nth-child(3) { width: 72%; }
+  .lines-sketch span:nth-child(4) { width: 64%; }
+
+  .diff-card {
+    margin-top: 1rem;
+    border: 1px solid var(--app-diff-border);
+    background: var(--app-diff-bg);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .diff-head {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid var(--app-diff-border);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--app-accent);
+  }
+
+  .diff-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--app-accent);
+  }
+
+  .diff-btn {
+    border-radius: 6px;
+    padding: 0.15rem 0.45rem;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .diff-btn.accept {
+    background: var(--app-accent);
+    color: #fff;
+  }
+
+  .diff-btn.reject {
+    background: var(--app-elevated);
+    color: var(--app-ink-2);
+    border: 1px solid var(--app-border);
+  }
+
+  .diff-lines {
+    margin: 0;
+    padding: 0.55rem 0.7rem 0.7rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--app-ink-2);
+    white-space: pre-wrap;
+  }
+
+  .diff-lines .add {
+    color: var(--app-accent);
+  }
+
+  .chat-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.15rem 0.7rem 0.7rem;
+    flex: 1;
+    overflow-y: auto;
+    max-height: 14rem;
+  }
+
+  .chat-bubble {
+    border-radius: 12px;
+    padding: 0.65rem 0.75rem;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .chat-bubble.user {
+    align-self: flex-end;
+    max-width: 94%;
+    background: var(--app-panel);
+    border: 1px solid var(--app-border);
+    color: var(--app-ink-2);
+  }
+
+  .chat-bubble.bot {
+    align-self: stretch;
+    background: var(--app-chat-bot);
+    border: 1px solid var(--app-diff-border);
+    color: var(--app-ink);
+  }
+
+  .composer {
+    margin: 0 0.65rem 0.75rem;
+    border-radius: 12px;
+    background: var(--app-elevated);
+    border: 1px solid var(--app-border);
+    box-shadow: 0 8px 24px rgba(40, 42, 48, 0.08);
+    padding: 0.55rem 0.6rem 0.5rem;
+  }
+
+  .composer-input {
+    width: 100%;
+    min-height: 2.4rem;
+    resize: none;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 12.5px;
+    color: var(--app-ink);
+  }
+
+  .composer-input::placeholder {
+    color: var(--app-ink-3);
+  }
+
+  .composer-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.35rem;
+  }
+
+  .model-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.15rem 0.5rem;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--app-ink-2);
+    background: var(--app-hover);
+  }
+
+  .model-pill.soft {
+    background: transparent;
+    border: 1px solid var(--app-border);
+  }
+
+  .send-btn {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--app-accent);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .send-btn:hover {
+    filter: brightness(1.05);
+  }
+
+  @media (max-width: 1023px) {
+    .app-body {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+
+    .activity-bar {
+      display: none;
+    }
+
+    .explorer-pane,
+    .editor-pane,
+    .assistant-pane {
+      border-right: 0;
+      border-bottom: 1px solid var(--app-border);
+    }
+
+    .assistant-pane {
+      border-bottom: 0;
+      min-height: 16rem;
+    }
+
+    .editor-pane {
+      min-height: 16rem;
+    }
+
+    .chat-stack {
+      max-height: 10rem;
+    }
+  }
+</style>

@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "title": "DocSpace — AI-native local-first document workspace",
+    "description": "Documents and an AI assistant side by side. Manage knowledge, write specs, and let AI propose changes you can review — all on your own files."
+  },
+  "nav": {
+    "features": "Features",
+    "howItWorks": "How it works",
+    "downloads": "Downloads",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "download": "Download",
+    "themeLight": "Switch to light mode",
+    "themeDark": "Switch to dark mode"
+  },
+  "hero": {
+    "brand": "DocSpace",
+    "badge": "Local-first · AI with diffs",
+    "headline": "Documents and AI, side by side — on your machine.",
+    "subhead": "A local-first desktop workspace where your files stay yours. Ask AI to draft, edit, and organize — then accept or reject every change with clear diffs.",
+    "ctaDownload": "Download for {platform}",
+    "ctaAllDownloads": "All downloads",
+    "platforms": {
+      "mac": "Mac",
+      "windows": "Windows",
+      "linux": "Linux"
+    }
+  },
+  "productStage": {
+    "explorer": "Explorer",
+    "editor": "Editor",
+    "assistant": "AI Assistant",
+    "projectName": "Launch Plan",
+    "localBadge": "Local",
+    "searchPlaceholder": "Search files…",
+    "hint": "Try it — switch tabs, click files, or type a prompt",
+    "tabName": "PRD.md",
+    "tab2Title": "User Stories",
+    "tab2Body": "As a product manager, I want AI grounded in my project files so I can draft stories without leaving my workspace.",
+    "tab3Title": "Research notes",
+    "tab3Body": "Interview notes, competitor snippets, and open questions — ready for the assistant to summarize or turn into requirements.",
+    "modelName": "Claude Sonnet",
+    "composerPlaceholder": "Ask about this project…",
+    "demoReply": "This is a demo reply — in the real app, AI reads your files and proposes edits with diffs you can accept or reject.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "fileTree": ["PRD.md", "User Stories.md", "Research", "Decisions"],
+    "editorTitle": "Product Requirements",
+    "editorBody": "DocSpace keeps your project knowledge in real folders — Markdown, Word, Excel, and more — with an AI panel that can read and edit them.",
+    "chatPrompt": "Draft acceptance criteria for the onboarding flow",
+    "chatReply": "I'll add a section to User Stories.md and show you a diff before applying.",
+    "diffLabel": "Proposed changes",
+    "diffLine1": "+ ## Acceptance criteria",
+    "diffLine2": "+ - User completes setup in under 2 minutes"
+  },
+  "valueProps": {
+    "eyebrow": "Why DocSpace",
+    "title": "One workspace for knowledge and AI — without giving up control.",
+    "items": [
+      {
+        "title": "Local-first, yours forever",
+        "body": "Projects are real folders on disk. No proprietary lock-in for your core content. Work offline on documents; bring your own AI keys when you need the assistant."
+      },
+      {
+        "title": "AI that shows its work",
+        "body": "The assistant can create and edit files — but never silently. Preview diffs, accept or reject changes, and keep a clear history of what AI touched."
+      },
+      {
+        "title": "Built for how product people work",
+        "body": "PRDs, specs, research notes, and decisions live next to the chat that understands them. Less copy-paste between tools. More grounded answers."
+      }
+    ]
+  },
+  "howItWorks": {
+    "eyebrow": "How it works",
+    "title": "Open a folder. Ask. Review. Ship the doc.",
+    "steps": [
+      {
+        "title": "Open your project",
+        "body": "Point DocSpace at any folder. Your existing Markdown and Office files appear in the explorer — structure them however you like."
+      },
+      {
+        "title": "Ask in context",
+        "body": "Chat with AI that sees the current document, selection, or whole project. Generate stories, summarize research, or fill gaps in your docs."
+      },
+      {
+        "title": "Review every change",
+        "body": "When AI proposes edits, you see diffs first. Accept what helps, reject what doesn't. Your files stay under your control."
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Features",
+    "title": "Everything you need between idea and documented decision.",
+    "items": [
+      {
+        "title": "Three-panel workspace",
+        "body": "File explorer, multi-tab editor, and a persistent AI assistant — always available while you navigate."
+      },
+      {
+        "title": "Markdown + Office in one app",
+        "body": "Edit Markdown with rich and source modes. Open and work with DOCX, XLSX, CSV, PDF, and images without leaving DocSpace."
+      },
+      {
+        "title": "Bring your own AI",
+        "body": "Connect OpenAI, Anthropic, OpenRouter, and more. Pick models per conversation. Credentials stay secure on your device."
+      },
+      {
+        "title": "Knowledge that connects",
+        "body": "Backlinks, frontmatter, and a knowledge graph inspired by Obsidian — optional structure, never forced taxonomy."
+      }
+    ]
+  },
+  "vignettes": {
+    "workspaceChip": "Explorer · Editor · AI",
+    "formatsChip": "One app, many formats",
+    "providersChip": "Your keys. Your models.",
+    "graphChip": "Links you can follow",
+    "mdTitle": "Markdown",
+    "mdHeading": "Onboarding PRD",
+    "mdBody": "Goals, constraints, and open questions — ready for AI to extend.",
+    "mdBullet1": "Local files, no lock-in",
+    "mdBullet2": "Diffs before apply",
+    "docxTitle": "Word",
+    "docxHeading": "Launch brief",
+    "xlsxTitle": "Spreadsheet",
+    "settingsTitle": "Settings",
+    "settingsAi": "AI providers",
+    "settingsGeneral": "General",
+    "settingsProject": "Project",
+    "providersTitle": "Bring your own AI",
+    "providersSubtitle": "Keys stay on your device. Switch models per chat.",
+    "connected": "API key connected",
+    "keySaved": "Key saved securely",
+    "optional": "Optional",
+    "active": "Active",
+    "ready": "Ready",
+    "defaultModel": "Default model",
+    "graphTitle": "Knowledge graph",
+    "backlinks": "Backlinks"
+  },
+  "downloads": {
+    "eyebrow": "Downloads",
+    "title": "Get DocSpace for your desktop",
+    "subtitle": "Desktop builds for macOS, Windows, and Linux. Links appear here as soon as releases are published.",
+    "comingSoon": "Coming soon",
+    "download": "Download",
+    "platforms": [
+      {
+        "id": "mac",
+        "name": "macOS",
+        "detail": "Apple Silicon & Intel · DMG"
+      },
+      {
+        "id": "windows",
+        "name": "Windows",
+        "detail": "Windows 10+ · Installer"
+      },
+      {
+        "id": "linux",
+        "name": "Linux",
+        "detail": "AppImage · deb · tar.gz"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions, answered",
+    "items": [
+      {
+        "q": "Is my data uploaded to DocSpace servers?",
+        "a": "No. Your documents live in local folders you choose. AI calls go to the providers you configure with your own keys — DocSpace does not host your files."
+      },
+      {
+        "q": "How is this different from ChatGPT or Notion AI?",
+        "a": "DocSpace keeps AI next to your real project tree. It can propose edits in place with diffs, instead of copy-pasting from a separate chat or a cloud-only doc."
+      },
+      {
+        "q": "Do I need an AI subscription from DocSpace?",
+        "a": "No. Bring your own API keys for the providers you already use. You control models, spend, and which conversations use which model."
+      },
+      {
+        "q": "Which platforms are supported?",
+        "a": "macOS and Windows are the primary targets. Linux is planned and already listed so you can grab it when builds ship."
+      },
+      {
+        "q": "Can AI overwrite my files without asking?",
+        "a": "No. Safe mutation is a core principle: previews, diffs, and accept/reject before changes land in your documents."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Talk to me about DocSpace",
+    "subtitle": "Questions, feedback, or collaboration — reach out by email or Telegram. The public GitHub repo will appear here when it’s ready.",
+    "emailLabel": "Email",
+    "telegramLabel": "Telegram",
+    "telegramHandle": "@mm_mohammad",
+    "githubLabel": "GitHub",
+    "githubCta": "View the project",
+    "githubSoon": "Repo link coming soon"
+  },
+  "footer": {
+    "tagline": "Local-first documents. AI you can trust.",
+    "rights": "© {year} DocSpace. All rights reserved.",
+    "links": {
+      "features": "Features",
+      "downloads": "Downloads",
+      "faq": "FAQ",
+      "contact": "Contact"
+    }
+  }
+}

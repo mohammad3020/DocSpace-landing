@@ -1,0 +1,165 @@
+---
+import type { Messages } from '../i18n';
+import { tReplace } from '../i18n';
+import { downloadUrls } from '../data/downloads';
+
+interface Props {
+  messages: Messages;
+  locale: string;
+}
+
+const { messages, locale } = Astro.props;
+const base = `/${locale}`;
+const defaultLabel = tReplace(messages.hero.ctaDownload, {
+  platform: messages.hero.platforms.mac,
+});
+---
+
+<section class="section-pad relative overflow-hidden pb-6 pt-14 sm:pb-8 sm:pt-20 lg:pt-24">
+  <div class="hero-atmosphere" aria-hidden="true">
+    <div class="hero-orb hero-orb-a"></div>
+    <div class="hero-orb hero-orb-b"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-content">
+    <div
+      class="fade-up mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-panel/80 px-3 py-1 text-xs font-semibold text-accent shadow-soft backdrop-blur"
+    >
+      <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+      {messages.hero.badge}
+    </div>
+
+    <h1 class="display fade-up fade-up-delay-1 mb-4 text-5xl tracking-tight text-ink sm:text-6xl lg:text-7xl">
+      {messages.hero.brand}
+    </h1>
+    <p
+      class="fade-up fade-up-delay-1 max-w-3xl text-2xl font-semibold leading-snug text-ink sm:text-3xl lg:text-[2.2rem]"
+    >
+      {messages.hero.headline}
+    </p>
+    <p class="fade-up fade-up-delay-2 mt-5 max-w-2xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+      {messages.hero.subhead}
+    </p>
+
+    <div class="fade-up fade-up-delay-3 mt-9 flex flex-wrap items-center gap-3">
+      <a
+        class="btn-primary"
+        href={`${base}/#downloads`}
+        data-primary-download
+        data-fallback-href={`${base}/#downloads`}
+        data-url-mac={downloadUrls.mac ?? ''}
+        data-url-windows={downloadUrls.windows ?? ''}
+        data-url-linux={downloadUrls.linux ?? ''}
+        data-label-template={messages.hero.ctaDownload}
+        data-label-mac={messages.hero.platforms.mac}
+        data-label-windows={messages.hero.platforms.windows}
+        data-label-linux={messages.hero.platforms.linux}
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M8 2.5v8M8 10.5L5 7.5M8 10.5l3-3M3 13.5h10"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+        <span data-primary-download-label>{defaultLabel}</span>
+      </a>
+      <a class="btn-secondary" href={`${base}/#downloads`}>
+        {messages.hero.ctaAllDownloads}
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" class="rtl:rotate-180">
+          <path
+            d="M3 7h8M8 3.5L11.5 7 8 10.5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-atmosphere {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(40px);
+  }
+
+  .hero-orb-a {
+    top: -12%;
+    left: 8%;
+    width: 28rem;
+    height: 28rem;
+    background: var(--color-glow);
+  }
+
+  .hero-orb-b {
+    top: 10%;
+    right: -8%;
+    width: 22rem;
+    height: 22rem;
+    background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--color-accent) 8%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 8%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at top, black 20%, transparent 70%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-orb-a,
+    .hero-orb-b {
+      filter: blur(28px);
+    }
+  }
+</style>
+
+<script>
+  function detectPlatform(): 'mac' | 'windows' | 'linux' {
+    const ua = navigator.userAgent.toLowerCase();
+    const platform = (navigator.platform || '').toLowerCase();
+    if (platform.includes('mac') || ua.includes('mac os')) return 'mac';
+    if (platform.includes('win') || ua.includes('windows')) return 'windows';
+    if (platform.includes('linux') || ua.includes('linux') || ua.includes('x11')) return 'linux';
+    return 'mac';
+  }
+
+  const cta = document.querySelector<HTMLAnchorElement>('[data-primary-download]');
+  if (cta) {
+    const platform = detectPlatform();
+    const template = cta.dataset.labelTemplate || 'Download for {platform}';
+    const labelMap = {
+      mac: cta.dataset.labelMac || 'Mac',
+      windows: cta.dataset.labelWindows || 'Windows',
+      linux: cta.dataset.labelLinux || 'Linux',
+    } as const;
+    const urlMap = {
+      mac: cta.dataset.urlMac || '',
+      windows: cta.dataset.urlWindows || '',
+      linux: cta.dataset.urlLinux || '',
+    } as const;
+    const label = template.replace('{platform}', labelMap[platform]);
+    const labelEl = cta.querySelector('[data-primary-download-label]');
+    if (labelEl) labelEl.textContent = label;
+    cta.dataset.detectedPlatform = platform;
+    const readyUrl = urlMap[platform];
+    cta.href = readyUrl || cta.dataset.fallbackHref || cta.href;
+  }
+</script>
